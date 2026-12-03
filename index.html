@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一个人，能不能撑起一家跨国公司？ — 张博伦</title>
+<meta name="description" content="AI 智能体工作流正在重塑跨境独立站的微型组织：它把 7–9 人的链路压进 1–3 人，也把代价压到主理人身上。">
+<meta name="author" content="Zhang Bolun">
+<meta property="og:title" content="一个人，能不能撑起一家跨国公司？">
+<meta property="og:description" content="AI 智能体工作流 × 微型组织 × 福祉设计">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E1110'/%3E%3Ctext x='16' y='23' font-family='Helvetica' font-size='17' fill='%237BD3A8' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0E1110;
+  --panel:#151A18;
+  --panel-2:#1A211E;
+  --ink:#F2F0EA;
+  --ink-2:#CFD3CD;
+  --mute:#8C968F;
+  --line:rgba(242,240,234,.13);
+  --line-2:rgba(242,240,234,.22);
+  --mint:#7BD3A8;
+  --amber:#E0A458;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.7;
+  overflow-x:hidden;
+}
+a{color:inherit}
+::selection{background:rgba(123,211,168,.28)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:24px;
+  padding:14px clamp(18px,4vw,44px);
+  background:rgba(14,17,16,.82);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;flex:0 0 auto}
+.brand b{font-size:15px;letter-spacing:.16em}
+.brand span{font-size:10.5px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0;flex:1 1 auto;justify-content:flex-start}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  font-size:12px;letter-spacing:.06em;text-decoration:none;color:var(--mute);
+  padding:6px 10px;border-radius:999px;white-space:nowrap;transition:.2s;
+  border:1px solid transparent;
+}
+.nav a:hover{color:var(--ink);border-color:var(--line)}
+.nav a.on{color:var(--bg);background:var(--mint);border-color:var(--mint)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--mint);width:0;transition:width .1s linear}
+
+/* ---------- shared ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+section{padding:clamp(70px,9vw,130px) 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.kicker{
+  display:flex;align-items:center;gap:12px;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);
+  margin-bottom:26px;
+}
+.kicker i{width:26px;height:1px;background:var(--line-2);display:block}
+h2{
+  font-size:clamp(28px,4.4vw,50px);line-height:1.18;letter-spacing:-.02em;
+  font-weight:600;margin:0 0 18px;
+}
+h2 em{font-style:normal;color:var(--mint)}
+.lead{font-size:clamp(15px,1.5vw,18px);color:var(--ink-2);max-width:62ch;margin:0 0 10px}
+.small{font-size:13px;color:var(--mute)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.08em}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(56px,7vw,96px);position:relative}
+.hero .eyebrow{font-size:11.5px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase;margin-bottom:34px}
+.hero h1{
+  font-size:clamp(40px,7.4vw,92px);line-height:1.02;letter-spacing:-.035em;font-weight:600;
+  margin:0 0 26px;max-width:16ch;
+}
+.hero h1 span{color:var(--mint)}
+.hero .sub{font-size:clamp(15px,1.6vw,19px);color:var(--ink-2);max-width:46ch;margin:0 0 34px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;padding-top:26px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.hero-meta b{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 0}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  padding:12px 20px;border-radius:999px;font-size:13.5px;letter-spacing:.02em;
+  border:1px solid var(--line-2);color:var(--ink);transition:.2s;background:transparent;
+}
+.btn:hover{border-color:var(--mint);color:var(--mint)}
+.btn.primary{background:var(--mint);color:#0B1310;border-color:var(--mint);font-weight:600}
+.btn.primary:hover{background:#9BE3BE;color:#0B1310}
+canvas.orbit{position:absolute;right:-6%;top:6%;width:min(46vw,560px);height:min(46vw,560px);opacity:.5;pointer-events:none}
+@media (max-width:900px){canvas.orbit{display:none}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:46px}
+.stats div{background:var(--bg);padding:22px 20px}
+.stats b{display:block;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em;line-height:1.1}
+.stats span{font-size:11.5px;color:var(--mute);letter-spacing:.04em}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- question ---------- */
+.quote{
+  font-size:clamp(24px,3.4vw,40px);line-height:1.36;letter-spacing:-.02em;font-weight:500;
+  margin:0 0 30px;max-width:26ch;
+}
+.quote::before{content:"“";color:var(--mint);margin-right:2px}
+.quote::after{content:"”";color:var(--mint)}
+.q-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,64px);align-items:start}
+@media (max-width:860px){.q-grid{grid-template-columns:1fr}}
+.note{
+  border-left:2px solid var(--mint);padding:2px 0 2px 18px;color:var(--ink-2);font-size:14.5px;
+}
+.note b{color:var(--ink)}
+
+/* ---------- roles ---------- */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+@media (max-width:900px){.roles{grid-template-columns:1fr}}
+.role{
+  text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:4px;
+  padding:26px 24px 22px;cursor:pointer;transition:.25s;color:inherit;font:inherit;
+}
+.role:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.role[aria-pressed="true"]{border-color:var(--mint);background:var(--panel-2)}
+.role .rn{font-family:ui-monospace,monospace;font-size:11px;color:var(--mint);letter-spacing:.16em}
+.role h3{font-size:20px;margin:14px 0 8px;font-weight:600}
+.role p{font-size:13.5px;color:var(--mute);margin:0}
+.role-detail{
+  margin-top:18px;border:1px solid var(--line);background:var(--panel-2);border-radius:4px;
+  padding:26px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;
+}
+.role-detail .tagline{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.14em;color:var(--amber);white-space:nowrap}
+.role-detail p{margin:0;font-size:14.5px;color:var(--ink-2)}
+@media (max-width:700px){.role-detail{grid-template-columns:1fr;gap:10px}}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.split > div{background:var(--bg);padding:26px 24px}
+.split h4{margin:0 0 14px;font-size:13px;letter-spacing:.14em;color:var(--mute);font-weight:500}
+.split ul{margin:0;padding:0;list-style:none}
+.split li{font-size:14px;color:var(--ink-2);padding:7px 0 7px 18px;position:relative}
+.split li::before{content:"";position:absolute;left:0;top:16px;width:6px;height:1px;background:var(--mute)}
+.split .del li::before{background:var(--amber)}
+.split .keep li::before{background:var(--mint)}
+@media (max-width:700px){.split{grid-template-columns:1fr}}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 26px}
+.tab{
+  font:inherit;font-size:13px;color:var(--mute);background:transparent;border:1px solid var(--line);
+  padding:9px 16px;border-radius:999px;cursor:pointer;transition:.2s;
+}
+.tab:hover{color:var(--ink);border-color:var(--line-2)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel[hidden]{display:none}
+
+/* transitions */
+.eras{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.eras{grid-template-columns:1fr}}
+.era{border:1px solid var(--line);padding:24px 22px;background:var(--panel);border-radius:4px;transition:.25s}
+.era:hover{border-color:var(--line-2);background:var(--panel-2)}
+.era .yr{font-family:ui-monospace,monospace;font-size:11px;color:var(--amber);letter-spacing:.1em}
+.era h4{font-size:17px;margin:12px 0 10px;font-weight:600}
+.era p{font-size:13.5px;color:var(--mute);margin:0}
+
+/* workflow */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin:6px 0 24px}
+.seg button{
+  font:inherit;font-size:13px;padding:7px 18px;border:0;background:transparent;color:var(--mute);
+  border-radius:999px;cursor:pointer;transition:.2s;
+}
+.seg button[aria-selected="true"]{background:var(--mint);color:#0B1310;font-weight:600}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.flow{grid-template-columns:1fr}}
+.flow-card{border:1px solid var(--line);background:var(--panel);padding:24px;border-radius:4px}
+.flow-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+.flow-head b{font-size:15px;font-weight:600}
+.flow-head span{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--mint)}
+.flow-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.flow-row:last-child{border-bottom:0}
+.flow-row .nm{font-size:13.5px;color:var(--ink-2)}
+.flow-row .tm{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--mute);white-space:nowrap}
+.bar{height:3px;background:var(--line);margin-top:6px;position:relative;overflow:hidden;border-radius:2px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--amber);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.flow-card.after .bar i{background:var(--mint)}
+.flow-foot{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--mute)}
+.flow-foot b{color:var(--ink);font-weight:500}
+
+/* radar */
+.radar-grid{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:clamp(20px,4vw,48px);align-items:center}
+@media (max-width:820px){.radar-grid{grid-template-columns:1fr}}
+.radar svg{width:100%;height:auto;overflow:visible}
+.radar .axis{stroke:rgba(242,240,234,.12)}
+.radar .lbl{font-size:10px;fill:var(--mute);font-family:inherit;cursor:pointer}
+.radar .lbl:hover{fill:var(--ink)}
+.radar .lbl.on{fill:var(--mint)}
+.radar .poly-2020{fill:rgba(224,164,88,.16);stroke:var(--amber);stroke-width:1.2}
+.radar .poly-2028{fill:rgba(123,211,168,.18);stroke:var(--mint);stroke-width:1.6}
+.radar .dot{fill:var(--mint)}
+.legend{display:flex;gap:18px;font-size:12px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+.radar-side{border:1px solid var(--line);background:var(--panel);padding:24px;border-radius:4px;min-height:190px}
+.radar-side h4{margin:0 0 6px;font-size:18px}
+.radar-side .v{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--mint);letter-spacing:.08em}
+.radar-side p{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.updown{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.updown div{background:var(--bg);padding:18px 20px}
+.updown h5{margin:0 0 10px;font-size:12px;letter-spacing:.1em;color:var(--mute);font-weight:500}
+.updown li{font-size:12.5px;color:var(--ink-2);list-style:none;padding:4px 0}
+.updown .down li::after{content:"↓";color:var(--amber);margin-left:6px}
+.updown .up li::after{content:"↑";color:var(--mint);margin-left:6px}
+@media (max-width:700px){.updown{grid-template-columns:1fr}}
+
+/* wellbeing */
+.mechs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+@media (max-width:960px){.mechs{grid-template-columns:1fr}}
+.mech{border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:0;overflow:hidden}
+.mech-head{padding:24px 22px 18px;border-bottom:1px solid var(--line)}
+.mech-head .num{font-family:ui-monospace,monospace;font-size:11px;color:var(--amber);letter-spacing:.16em}
+.mech-head h3{font-size:18px;line-height:1.4;margin:12px 0 8px;font-weight:600}
+.mech-head p{font-size:12.5px;color:var(--mute);margin:0}
+.mech-body{padding:18px 22px 22px}
+.mech-body dl{margin:0;font-size:13px}
+.mech-body dt{font-size:11px;letter-spacing:.12em;color:var(--mute);margin-top:14px}
+.mech-body dt:first-child{margin-top:0}
+.mech-body dd{margin:6px 0 0;color:var(--ink-2)}
+.principles{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.principles span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:var(--ink-2)}
+
+/* roadmap */
+.road{display:flex;gap:10px;margin:30px 0 22px;flex-wrap:wrap}
+.rphase{
+  font:inherit;flex:1 1 220px;text-align:left;border:1px solid var(--line);background:var(--panel);
+  border-radius:4px;padding:18px 18px;cursor:pointer;transition:.2s;color:inherit;
+}
+.rphase:hover{border-color:var(--line-2)}
+.rphase[aria-pressed="true"]{border-color:var(--mint);background:var(--panel-2)}
+.rphase .m{font-family:ui-monospace,monospace;font-size:11px;color:var(--mint);letter-spacing:.1em}
+.rphase b{display:block;margin-top:8px;font-size:15px}
+.rphase span{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.strip{border:1px solid var(--line);padding:20px;background:var(--panel);border-radius:4px;overflow-x:auto}
+.strip-inner{min-width:640px}
+.strip-line{display:grid;grid-template-columns:repeat(8,1fr);gap:0;position:relative;height:44px}
+.strip-line div{position:relative}
+.strip-line div::before{content:"";position:absolute;left:0;right:0;top:22px;height:1px;background:var(--line)}
+.strip-line b{position:absolute;left:0;top:0;font-family:ui-monospace,monospace;font-size:10px;color:var(--mute)}
+.track{display:grid;gap:7px;margin-top:14px}
+.lane{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center}
+.lane>span{font-family:ui-monospace,monospace;font-size:10.5px;color:var(--ink-2);text-align:right;letter-spacing:.08em;opacity:.85}
+.lb{position:relative;height:8px;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.track i{position:absolute;top:0;bottom:0;border-radius:999px;transition:.5s;opacity:.95}
+.track i.p1{background:linear-gradient(90deg,rgba(123,211,168,.35),rgba(123,211,168,.85));left:2%;width:23%}
+.track i.p2{background:linear-gradient(90deg,rgba(224,164,88,.4),rgba(224,164,88,.9));left:27%;width:23%}
+.track i.p3{background:linear-gradient(90deg,rgba(158,190,178,.45),rgba(158,190,178,.85));left:52%;width:46%}
+.track i.off{opacity:.14}
+.marks{position:relative;height:34px;margin-top:18px}
+.marks span{position:absolute;top:0;font-family:ui-monospace,monospace;font-size:10.5px;color:var(--ink-2);transform:translateX(-50%);white-space:nowrap}
+.marks span.last{transform:none}
+.marks span::before{content:"";position:absolute;left:50%;top:-8px;width:1px;height:6px;background:var(--line-2)}
+.road-detail{margin-top:18px;border-left:2px solid var(--mint);padding:2px 0 2px 18px;font-size:14.5px;color:var(--ink-2)}
+.road-detail b{color:var(--ink)}
+
+/* reflection */
+.refl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+@media (max-width:900px){.refl{grid-template-columns:1fr}}
+.refl article{border-top:1px solid var(--line-2);padding-top:20px}
+.refl .k{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.14em;color:var(--amber)}
+.refl h3{font-size:17px;margin:10px 0 10px;font-weight:600;line-height:1.45}
+.refl p{font-size:13.5px;color:var(--mute);margin:0}
+.closing{font-size:clamp(19px,2.4vw,26px);line-height:1.5;margin-top:56px;max-width:30ch;font-weight:500}
+.closing span{color:var(--mint)}
+
+/* meta */
+.meta-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:30px}
+details{border:1px solid var(--line);background:var(--panel);border-radius:4px;overflow:hidden}
+summary{cursor:pointer;padding:18px 22px;font-size:14px;letter-spacing:.02em;display:flex;justify-content:space-between;gap:16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mute)}
+details[open] summary::after{content:"–"}
+details .body{padding:0 22px 22px;font-size:13.5px;color:var(--mute)}
+details .body p{margin:0 0 10px}
+details .body b{color:var(--ink-2);font-weight:500}
+details .body a{color:var(--mint);text-decoration:none;border-bottom:1px solid rgba(123,211,168,.35)}
+.ref{font-size:12.5px;line-height:1.75;color:var(--mute);padding:8px 0;border-bottom:1px dashed var(--line)}
+.ref:last-child{border-bottom:0}
+table.ai{width:100%;border-collapse:collapse;font-size:12.5px;color:var(--mute)}
+table.ai th,table.ai td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+table.ai th{font-weight:500;color:var(--ink-2);font-size:11px;letter-spacing:.1em}
+@media (max-width:700px){table.ai,.ai-wrap{display:block;overflow-x:auto}}
+
+footer{padding:44px 0 60px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.foot{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:space-between;align-items:center}
+footer a{color:var(--mute);text-decoration:none}
+footer a:hover{color:var(--mint)}
+/* ---------- band ---------- */
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(56px,9vw,120px) 0;background:linear-gradient(180deg,rgba(123,211,168,.045),transparent)}
+.band .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,64px);align-items:end}
+@media (max-width:820px){.band .wrap{grid-template-columns:1fr;align-items:start}}
+.band p.big{font-size:clamp(26px,3.6vw,46px);line-height:1.24;letter-spacing:-.02em;margin:0;font-weight:500;max-width:26ch}
+.band p.big em{color:var(--mint);font-style:normal}
+.band .side{font-size:13.5px;line-height:1.85;color:var(--mute);border-left:1px solid var(--line-2);padding-left:18px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#cover"><b>ZB</b><span>跨境 · 工作流 · 一个人</span></a>
+  <nav class="nav" id="nav">
+    <a href="#question">起点</a>
+    <a href="#roles">位置</a>
+    <a href="#tech">技术</a>
+    <a href="#wellbeing">人</a>
+    <a href="#roadmap">路线</a>
+    <a href="#reflection">想法</a>
+    <a href="#meta">资料</a>
+  </nav>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+
+<!-- ============ 00 cover ============ -->
+<section id="cover" class="hero">
+  <div class="wrap">
+    <canvas class="orbit" id="orbit" width="1120" height="1120" aria-hidden="true"></canvas>
+    <p class="eyebrow">香港教育大学 GIET　·　关于跨境、智能体，与一个人的公司</p>
+    <h1>一个人，<br>能不能撑起<br><span>一家跨国公司？</span></h1>
+    <p class="sub">当 AI 智能体把“选品—内容—履约”打包成可复用的流程，7–9 人的跨境链路第一次被压进了 1–3 人。我想弄明白的是：省下来的那部分，代价落在了谁身上。</p>
+    <div class="hero-meta">
+      <span>作者　<b>张博伦 Zhang Bolun</b></span>
+      
+      <span>方向　<b>智能商业工作流 × 跨境品牌</b></span>
+      <span>学年　<b>2025 / 26</b></span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#question">往下读 ↓</a>
+      <a class="btn" href="#tech">先看三张图</a>
+      <a class="btn" href="#meta">资料与出处</a>
+    </div>
+    <div class="stats">
+      <div><b>1–3 人</b><span>就够撑起一家公司</span></div>
+      <div><b>3 条</b><span>被拆开的核心工作流</span></div>
+      <div><b>3 项</b><span>写进流程的福祉机制</span></div>
+      <div><b>24 个月</b><span>从会用工具到会设计系统</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 question ============ -->
+<section id="question">
+  <div class="wrap">
+    <div class="kicker"><i></i>起点</div>
+    <div class="q-grid">
+      <div>
+        <p class="quote">效率的上限由技术决定，能维持多久，由设计决定。</p>
+        <p class="lead">智能体工作流的突破不在“会聊天”，而在自主拆解目标、调用外部工具、多智能体协同——它把商业任务变成“感知—规划—执行—反思”的闭环（Ganesh et al., 2025）。微型团队因此第一次拥有了过去数十人公司才有的跨国吞吐量。</p>
+        <p class="lead" style="margin-top:18px">但边际成本从“人头”变成“算力订阅”之后，被省掉的排班、复核与兜底并没有消失，只是转移到了主理人身上。</p>
+      </div>
+      <div>
+        <p class="note"><b>我的立场：</b>技术放大的是判断力，不是替代判断力。真正稀缺的不是产能，而是能持续做出判断的人。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 roles ============ -->
+<section id="roles">
+  <div class="wrap">
+    <div class="kicker"><i></i>位置</div>
+    <h2>不当流水线上的螺丝钉，<br>当<em>流程的编排者</em></h2>
+    <p class="lead">我把自己放在“智能商业工作流架构师 × 跨境品牌主理人”这个位置：一端是系统，一端是品牌。三条责任线不可外包，也不交给模型。</p>
+
+    <div class="roles" id="roles">
+      <button class="role" aria-pressed="true" data-role="0">
+        <span class="rn">ROLE 01</span>
+        <h3>系统编排者</h3>
+        <p>把商业目标翻译成 Agent 可执行的原子任务。</p>
+      </button>
+      <button class="role" aria-pressed="false" data-role="1">
+        <span class="rn">ROLE 02</span>
+        <h3>品牌叙事者</h3>
+        <p>决定说什么、不说什么。</p>
+      </button>
+      <button class="role" aria-pressed="false" data-role="2">
+        <span class="rn">ROLE 03</span>
+        <h3>合规守门人</h3>
+        <p>为算法的每一次输出签字。</p>
+      </button>
+    </div>
+
+    <div class="role-detail" id="roleDetail">
+      <div class="tagline">SYSTEM</div>
+      <p>把“选品—内容—履约”拆成可被 Agent 执行的原子任务，为每个节点设定输入、边界与失败阈值，并对整条链路的吞吐量负责。判据不是“能不能自动”，而是“出错时谁接得住”。</p>
+    </div>
+
+    <div class="split">
+      <div class="del">
+        <h4>交给算法 / DELEGATE</h4>
+        <ul>
+          <li>跨时区的即时响应与工单流转</li>
+          <li>多源数据的抓取、清洗与语义聚类</li>
+          <li>多语种初稿、分镜脚本与素材批量生成</li>
+          <li>标准化审核、物流查询与退换货判定</li>
+        </ul>
+      </div>
+      <div class="keep">
+        <h4>保留人类 / RETAIN</h4>
+        <ul>
+          <li>品牌审美调性与叙事主线</li>
+          <li>跨文化情感共鸣与语境判断</li>
+          <li>伦理、合规与风险的最终决策</li>
+          <li>对外署名、承诺与责任承担</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 tech ============ -->
+<section id="tech">
+  <div class="wrap">
+    <div class="kicker"><i></i>技术</div>
+    <h2>三次跃迁之后，<br>工作被拆成了“<em>任务</em>”</h2>
+    <p class="lead">从广交会到平台电商，再到智能体工作流——变的不是工具，而是组织边界，以及人站的位置。三张图，讲同一件事：工作是怎么被拆开的。</p>
+
+    <div class="tabs" role="tablist" aria-label="技术深潜视图">
+      <button class="tab" role="tab" id="tab1" aria-controls="panel1" aria-selected="true">① 三次跃迁</button>
+      <button class="tab" role="tab" id="tab2" aria-controls="panel2" aria-selected="false">② 工作流重构</button>
+      <button class="tab" role="tab" id="tab3" aria-controls="panel3" aria-selected="false">③ 技能迁移</button>
+    </div>
+
+    <!-- panel 1 -->
+    <div class="panel" id="panel1" role="tabpanel" aria-labelledby="tab1">
+      <div class="eras">
+        <div class="era">
+          <div class="yr">1990s — 2010</div>
+          <h4>传统外贸 B2B</h4>
+          <p>信息不对称、沟通成本高，交易依赖广交会与大型进出口公司；组织是“总部—海外代理”的长链条，人跟着货走。</p>
+        </div>
+        <div class="era">
+          <div class="yr">2010 — 2022</div>
+          <h4>中心化平台电商</h4>
+          <p>亚马逊、速卖通降低了交易门槛，运营仍是劳动密集型：美工、多语种翻译、社媒与倒班客服缺一不可。</p>
+        </div>
+        <div class="era">
+          <div class="yr">2023 — NOW</div>
+          <h4>智能化 DTC 独立站</h4>
+          <p>智能体把“感知—规划—执行—反思”打包成流程资产，微型团队第一次拥有数十人公司的吞吐量。</p>
+        </div>
+      </div>
+      <p class="small" style="margin-top:22px">与单轮问答的聊天机器人不同，智能体的关键在目标拆解、工具调用与多智能体协同。这正是 Brynjolfsson（2022）所说“图灵陷阱”的反面：不是用机器替代人，而是用机器放大人的判断。</p>
+    </div>
+
+    <!-- panel 2 -->
+    <div class="panel" id="panel2" role="tabpanel" aria-labelledby="tab2" hidden>
+      <div class="seg" role="tablist" aria-label="工作流前后对比">
+        <button role="tab" id="segBefore" aria-selected="true">改造前 / 串行链路</button>
+        <button role="tab" id="segAfter" aria-selected="false">改造后 / 智能体闭环</button>
+      </div>
+
+      <div class="flow">
+        <div class="flow-card" id="cardBefore">
+          <div class="flow-head"><b>7–9 人 · 21 天</b><span>BEFORE</span></div>
+          <div class="flow-row"><div><div class="nm">选品与市场调研</div><div class="bar"><i data-w="62"></i></div></div><div class="tm">2 人 · 72h</div></div>
+          <div class="flow-row"><div><div class="nm">拍摄、设计与详情页</div><div class="bar"><i data-w="88"></i></div></div><div class="tm">2 人 · 7d</div></div>
+          <div class="flow-row"><div><div class="nm">多语种文案与本地化</div><div class="bar"><i data-w="74"></i></div></div><div class="tm">2 人 · 5d</div></div>
+          <div class="flow-row"><div><div class="nm">广告投放与素材迭代</div><div class="bar"><i data-w="46"></i></div></div><div class="tm">1 人 · 3d</div></div>
+          <div class="flow-row"><div><div class="nm">跨时区客服与履约</div><div class="bar"><i data-w="100"></i></div></div><div class="tm">2–3 人 · 轮班</div></div>
+          <div class="flow-foot"><span>边际成本　<b>随订单线性上升</b></span><span>知识　<b>沉淀在人脑</b></span></div>
+        </div>
+
+        <div class="flow-card after" id="cardAfter" hidden>
+          <div class="flow-head"><b>1–3 人 · 3 天</b><span>AFTER</span></div>
+          <div class="flow-row"><div><div class="nm">人类主理人：目标 · 审美 · 伦理</div><div class="bar"><i data-w="18"></i></div></div><div class="tm">30 min / day</div></div>
+          <div class="flow-row"><div><div class="nm">Intel：抓取社区与差评，聚类痛点</div><div class="bar"><i data-w="34"></i></div></div><div class="tm">4 h</div></div>
+          <div class="flow-row"><div><div class="nm">Content：场景图、分镜、原生文案</div><div class="bar"><i data-w="46"></i></div></div><div class="tm">6 h</div></div>
+          <div class="flow-row"><div><div class="nm">Ops：物流查询、退换货、异常升级</div><div class="bar"><i data-w="100"></i></div></div><div class="tm">7×24</div></div>
+          <div class="flow-foot"><span>边际成本　<b>近于算力订阅</b></span><span>知识　<b>沉淀为流程资产</b></span></div>
+        </div>
+      </div>
+      <p class="small" style="margin-top:18px">图 1　跨境独立站工作流重构对比。时长与人力为依据课程案例与公开行业实践整理的教学示意，非企业审计数据。</p>
+    </div>
+
+    <!-- panel 3 -->
+    <div class="panel" id="panel3" role="tabpanel" aria-labelledby="tab3" hidden>
+      <div class="radar-grid">
+        <div class="radar">
+          <svg viewBox="0 0 320 300" role="img" aria-label="技能迁移雷达图">
+            <g id="rgrid"></g>
+            <polygon class="poly-2020" id="p2020"></polygon>
+            <polygon class="poly-2028" id="p2028"></polygon>
+            <g id="rdots"></g>
+            <g id="rlabels"></g>
+          </svg>
+          <div class="legend"><span><i style="background:rgba(224,164,88,.5);border:1px solid #E0A458"></i>2020 岗位画像</span><span><i style="background:rgba(123,211,168,.5);border:1px solid #7BD3A8"></i>2028 目标画像</span></div>
+        </div>
+        <div>
+          <div class="radar-side" id="radarSide">
+            <div class="v">DIMENSION 01 / 6</div>
+            <h4>Agent 工作流编排与提示词工程</h4>
+            <p>2020：1 → 2028：5。点击雷达图的任意轴或标签切换说明。评分为 0–5 的相对权重，依据课程任务、实习岗位观察与招聘描述编码整理，不代表绝对能力测评。</p>
+          </div>
+          <div class="updown">
+            <div class="down">
+              <h5>权重下降</h5>
+              <ul><li>基础语言翻译与润色</li><li>常规图片精修与套版</li><li>手动表格统计与报表汇总</li><li>单一平台重复上架</li></ul>
+            </div>
+            <div class="up">
+              <h5>权重上升</h5>
+              <ul><li>Agent 编排与提示词工程</li><li>跨文化品牌审美与叙事</li><li>AI 幻觉识别与合规审计</li><li>供应链异常处理与决策</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="small" style="margin-top:20px">图 2 / 表 1　关键技能图谱迁移。资料来源：Acemoglu &amp; Restrepo（2019）任务模型、WEF（2025）技能研判，作者整理。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ band 1 ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="big">省下来的 18 天，<br>并没有变成<em>假期</em>。</p>
+    <div class="side">它变成了更高的订单密度、更短的响应窗口，和一部永远不关的手机。<br><br>效率不会自己停在“够用”那一点上——除非有人替它画一条线。</div>
+  </div>
+</section>
+<!-- ============ 04 wellbeing ============ -->
+<section id="wellbeing">
+  <div class="wrap">
+    <div class="kicker"><i></i>人</div>
+    <h2>效率的账单，<br>最后都开在<em>人身上</em></h2>
+    <p class="lead">技术压力（Technostress）理论指出，信息通信技术的过度渗透会带来“技术侵入”与“技术过载”，并稳定传导为疲惫、倦怠与离职意愿（Ragu-Nathan et al., 2008；Nastjuk et al., 2024）。对只有三个人的公司，这件事尤其致命——没有人替你兜底。</p>
+
+    <div class="mechs">
+      <article class="mech">
+        <div class="mech-head">
+          <div class="num">M / 01　DIGITAL CURFEW</div>
+          <h3>“日落强制接管”异步边界协议</h3>
+          <p>用技术手段反制技术侵入。</p>
+        </div>
+        <div class="mech-body">
+          <dl>
+            <dt>做法</dt>
+            <dd>21:00–08:00 强制离线，系统静默非紧急推送，客服与风控 Agent 全权接管；仅系统宕机、大额异常交易触发人工呼叫；08:30 自动生成 3 分钟晨报。</dd>
+            <dt>心理机制</dt>
+            <dd>恢复体验与掌控感重建，切断“随时待命”的认知预载。</dd>
+            <dt>衡量</dt>
+            <dd>夜间人工介入次数 · 连续离线天数 · 睡眠时长自评。</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="mech">
+        <div class="mech-head">
+          <div class="num">M / 02　VIRTUAL CO-WORKING</div>
+          <h3>全球创作者虚拟自习室与无屏幕创意日</h3>
+          <p>对抗独立工作者的社交隔离。</p>
+        </div>
+        <div class="mech-body">
+          <dl>
+            <dt>做法</dt>
+            <dd>跨时区静音共学空间营造“云端工位”，周五 30 分钟非功利“咖啡复盘”；每周半天无屏幕线下创意日，把人赶回实体商圈与美术馆。</dd>
+            <dt>心理机制</dt>
+            <dd>社会支持与归属感；非功利互动降低“永远在产出”的绩效焦虑。</dd>
+            <dt>衡量</dt>
+            <dd>孤独感自评 · 周均共学时数 · 创意提案数量。</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="mech">
+        <div class="mech-head">
+          <div class="num">M / 03　COGNITIVE LOAD</div>
+          <h3>认知负荷健康看板</h3>
+          <p>把管理指标从 GMV 扩到人。</p>
+        </div>
+        <div class="mech-body">
+          <dl>
+            <dt>做法</dt>
+            <dd>后台在营收与转化率旁嵌入健康模块：监测连续高强度盯盘时长并触发休息；新增“任务自动化替代率”进度条，把本周省下的重复劳动可视化。</dd>
+            <dt>心理机制</dt>
+            <dd>让“省下来的时间”可见，形成胜任感与进展感的正反馈。</dd>
+            <dt>衡量</dt>
+            <dd>连续高强度时长 · 周节省工时 · 深度工作时段占比。</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+
+    <div class="principles">
+      <span>用技术反制技术，而不是靠意志力自律</span>
+      <span>把恢复期写进制度，而不是“有空再说”</span>
+      <span>让激励从 GMV 转向创造力</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 roadmap ============ -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="kicker"><i></i>路线</div>
+    <h2>从“会用工具”，<br>到“<em>会设计系统</em>”</h2>
+    <p class="lead">不是愿望清单，是接下来两年要真做的事。点任一阶段，看它对应的动作与里程碑。</p>
+
+    <div class="road" id="road">
+      <button class="rphase" aria-pressed="true" data-phase="0">
+        <span class="m">PHASE 01 · M1–M6</span>
+        <b>把流程跑通</b>
+        <span>Coze / Dify · 选品—文案—客服最小闭环</span>
+      </button>
+      <button class="rphase" aria-pressed="false" data-phase="1">
+        <span class="m">PHASE 02 · M7–M12</span>
+        <b>在真实交易里验证</b>
+        <span>利基市场首站 · 福祉机制同步上线</span>
+      </button>
+      <button class="rphase" aria-pressed="false" data-phase="2">
+        <span class="m">PHASE 03 · M13–M24</span>
+        <b>从运营者到架构师</b>
+        <span>合规清单 · 方法论产品化</span>
+      </button>
+    </div>
+
+    <div class="strip">
+      <div class="strip-inner">
+        <div class="strip-line">
+          <div><b>Q1</b></div><div><b>Q2</b></div><div><b>Q3</b></div><div><b>Q4</b></div>
+          <div><b>Q5</b></div><div><b>Q6</b></div><div><b>Q7</b></div><div><b>Q8</b></div>
+        </div>
+        <div class="track" id="track">
+          <div class="lane"><span>能力</span><div class="lb"><i class="p1"></i></div></div>
+          <div class="lane"><span>实战</span><div class="lb"><i class="p2"></i></div></div>
+          <div class="lane"><span>合规</span><div class="lb"><i class="p3"></i></div></div>
+        </div>
+        <div class="marks">
+          <span style="left:25%">M6 MVP 跑通</span>
+          <span style="left:50%">M12 首站盈亏平衡</span>
+          <span style="left:75%">M18 合规清单 v1</span>
+          <span class="last" style="left:auto;right:0">M24 方法论沉淀</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="road-detail" id="roadDetail">
+      <b>M1–M6 · 把流程跑通：</b>系统学习 Coze、Dify 或 Make，结合商科数据分析基础，独立搭出一套“海外社媒痛点抓取—多语种文案生成—基础客服应答”的最小可行性工作流，并以失败阈值为验收标准。
+    </div>
+    <p class="small" style="margin-top:14px">图 3　未来 1–2 年职业适应性路线甘特图。福祉机制不放在最后，而是与首站运营同步上线。</p>
+  </div>
+</section>
+
+<!-- ============ band 2 ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="big">工具越强，<br>越需要一个<em>签字的人</em>。</p>
+    <div class="side">模型可以给出十个方案，但它不会为哪一个负责。<br><br>所以我把职业身份押在“编排”和“负责”这两件机器做不了的事上。</div>
+  </div>
+</section>
+<!-- ============ 06 reflection ============ -->
+<section id="reflection">
+  <div class="wrap">
+    <div class="kicker"><i></i>想法</div>
+    <h2>分水岭不在速度，<br>在“<em>谁在编排、谁在负责</em>”</h2>
+
+    <div class="refl">
+      <article>
+        <div class="k">起初</div>
+        <h3>我曾以为 AI 只是一个更快的插件</h3>
+        <p>学期初，我对生成式 AI 的理解停留在“提高写文案、做表格效率”。系统学习产业变革理论与拆解智能体工作流之后，我才把它看作重塑生产关系、组织边界与全球分工的底层基础设施。</p>
+      </article>
+      <article>
+        <div class="k">后来</div>
+        <h3>极致效率若没有人文关怀，组织不可持续</h3>
+        <p>真正的分野不是“人类能否在速度上赢过 AI”，而是“人类能否成为好的系统编排者，并在高度自动化的环境里守住心理健康与伦理底线”。这一点，对三个人的公司尤其致命。</p>
+      </article>
+      <article>
+        <div class="k">所以</div>
+        <h3>双支柱：技术驾驭力 × 人本治理力</h3>
+        <p>放弃“工具技能堆砌”的焦虑，确立“技术工作流驾驭力 + 人本福祉治理力”的双支柱策略，在未来的商业实践里主动构建健康的微型人机协作生态。</p>
+      </article>
+    </div>
+
+    <p class="closing">我不认为“一人公司”是终点。它更像一个训练场：在最小的组织尺度上，练习如何与机器分工，<span>如何对自己的人性负责。</span></p>
+  </div>
+</section>
+
+<!-- ============ 07 meta ============ -->
+<section id="meta">
+  <div class="wrap">
+    <div class="kicker"><i></i>资料</div>
+    <h2>关于这个站，<br>与它的存档</h2>
+    <p class="lead">这个站怎么做的、AI 在哪些环节介入过、引了谁的话——都写在下面，想核对的人可以慢慢看。</p>
+
+    <div class="meta-grid">
+      <details open>
+        <summary>归档报告 / Archival report</summary>
+        <div class="body">
+          <p><b>归档对象：</b>本页（单文件 HTML，样式与脚本内联）、随附论文 PDF（首页含本页网址），以及三张图表的源文件；不含任何未授权素材。</p>
+          <p><b>发布与技术形态：</b>静态托管于 Surge（免费静态托管），单文件自包含，无后端、无数据库、无构建步骤，不加载外部字体、图标库或统计脚本；托管方不注入浮层与第三方统计。HTTPS 传输。</p>
+          <p><b>公开地址：</b><a href="https://int6140-zhangbolun.surge.sh">https://int6140-zhangbolun.surge.sh</a>（公网可直接访问，无需登录）</p>
+          <p><b>版本快照：</b>归档日期 2026 年 12 月 3 日 · 内容版本 v2.0 / 2026-12-03 · 文件形态 单文件 HTML（约 55 KB）</p>
+          <p><b>可访问性验证：</b>公网返回 200；390px 与 1440px 实测无横向溢出；禁用 JavaScript 后正文、图表与参考文献仍完整可读；打印样式单独适配。</p>
+          <p><b>隐私：</b>公开页面只留姓名、学校与学年；联系方式、住址、第三方账号与企业经营数据一律不出现。</p>
+          <p><b>维护：</b>修改源文件后重新部署到同一域名，链接不变；平台不可用时原样迁至 GitHub Pages / Netlify，代码无需改动。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>生成式 AI 使用声明 / Generative AI statement</summary>
+        <div class="body">
+          <p>依据课程学术诚信要求，披露使用范围、介入环节与人工核验方式。</p>
+          <div class="ai-wrap">
+            <table class="ai">
+              <tr><th>工具 / 类型</th><th>介入环节</th><th>人工核验</th></tr>
+              <tr><td>对话式大语言模型</td><td>结构梳理：讨论四模块论证顺序</td><td>逐段重写，核对论点归属与出处</td></tr>
+              <tr><td>对话式大模型 / 代码助手</td><td>可视化编码：流程图、甘特图、雷达图框架</td><td>参数、维度权重与业务节点由本人设定并逐项校对</td></tr>
+              <tr><td>对话式大语言模型</td><td>语言润色：术语衔接、句式与标点</td><td>保留原意与个人语气，最终由本人定稿</td></tr>
+              <tr><td>设计规范文档（非生成式 AI）</td><td>网页视觉：版式与配色的方法参考</td><td>重新配色与排版，未套用品牌素材</td></tr>
+            </table>
+          </div>
+          <p style="margin-top:14px"><b>本人独立完成：</b>选题切口、行业观察与案例判断、三项福祉机制设计、四模块论证结构、全部个人反思，以及最终文字定稿与学术合规责任。</p>
+          <p><b>未使用 AI：</b>未用 AI 生成或篡改数据、访谈、企业信息与引用文献；未用 AI 代写整段直接提交；未生成图像冒充实地拍摄；参考文献均经本人核对作者、年份、期刊与 DOI。</p>
+          <p><b>责任声明：</b>AI 在这个站里承担的是“思维脚手架”与“可视化编码”，不是作者。所有判断、取舍与可能的错误由本人承担。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>参考文献 / References（APA 7th）</summary>
+        <div class="body">
+          <div class="ref">Acemoglu, D. (2024). <i>The simple macroeconomics of AI</i> (NBER Working Paper No. 32487). National Bureau of Economic Research. https://doi.org/10.3386/w32487</div>
+          <div class="ref">Acemoglu, D., &amp; Restrepo, P. (2019). Automation and new tasks: How technology displaces and reinstates labor. <i>Journal of Economic Perspectives, 33</i>(2), 3–30. https://doi.org/10.1257/jep.33.2.3</div>
+          <div class="ref">Brynjolfsson, E. (2022). The Turing trap: The promise &amp; peril of human-like artificial intelligence. <i>Daedalus, 151</i>(2), 272–287. https://doi.org/10.1162/daed_a_01915</div>
+          <div class="ref">Driscoll, J. (2007). <i>Practising clinical supervision: A reflective approach for healthcare professionals</i> (2nd ed.). Baillière Tindall Elsevier.</div>
+          <div class="ref">Ganesh, S., Ardon, L., Borrajo, D., Garg, D., Sehwag, U. M., Narayanan, A. L., Canonaco, G., &amp; Veloso, M. M. (2025). Generative AI agents for knowledge work augmentation in finance. <i>Annual Review of Control, Robotics, and Autonomous Systems, 8</i>(1), 189–210. https://doi.org/10.1146/annurev-control-022823-033813</div>
+          <div class="ref">Malone, T. W. (2018). <i>Superminds: The surprising power of people and computers thinking together</i>. Little, Brown Spark.</div>
+          <div class="ref">Nastjuk, I., Trang, S., Grummeck-Braamt, J.-V., Adam, M. T. P., &amp; Tarafdar, M. (2024). Integrating and synthesising technostress research: A meta-analysis on technostress creators, outcomes, and IS usage contexts. <i>European Journal of Information Systems, 33</i>(3), 361–382. https://doi.org/10.1080/0960085X.2022.2154712</div>
+          <div class="ref">Umair, A., Conboy, K., &amp; Whelan, E. (2023). Examining technostress and its impact on worker well-being in the digital gig economy. <i>Internet Research, 33</i>(7), 206–242. https://doi.org/10.1108/INTR-03-2022-0214</div>
+          <div class="ref">World Economic Forum. (2025). <i>The future of jobs report 2025</i>. https://www.weforum.org/publications/the-future-of-jobs-report-2025/</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>设计说明 / Colophon</summary>
+        <div class="body">
+          <p>版式方法参考开源项目 VoltAgent/awesome-design-md 中 Vercel 的 DESIGN.md（发丝线、等宽标签、克制层级），按“数字展陈”重新配色为深墨底 + 薄荷绿单点强调，与论文 PDF 的浅底学术版式刻意区分：网页负责可操作与多模态，PDF 负责论证与引用。</p>
+          <p>三件制品（工作流对比、技能雷达、24 个月路线）均由原生 HTML/CSS/SVG 绘制，无图表库；数据为教学示意与公开资料整理。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 张博伦 · 香港教育大学 GIET</span>
+    <span><a href="https://int6140-zhangbolun.surge.sh">int6140-zhangbolun.surge.sh</a>　·　<a href="#cover">回到顶部 ↑</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- nav progress + active ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll("#nav a"));
+  var progress = document.getElementById("progress");
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+
+    var y = h.scrollTop + window.innerHeight * 0.32;
+    var idx = -1;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    navLinks.forEach(function(a, i){ a.classList.toggle("on", i === idx); });
+  }
+  document.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  /* ---------- reveal ---------- */
+  var reveals = document.querySelectorAll("section > .wrap > *");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function(el){ el.classList.add("reveal"); io.observe(el); });
+  }
+
+  /* ---------- roles ---------- */
+  var roleData = [
+    {tag:"SYSTEM", text:"把“选品—内容—履约”拆成可被 Agent 执行的原子任务，为每个节点设定输入、边界与失败阈值，并对整条链路的吞吐量负责。判据不是“能不能自动”，而是“出错时谁接得住”。"},
+    {tag:"NARRATIVE", text:"决定品牌说什么、不说什么。跨文化语境下的语气、审美与价值主张无法外包给模型——它是差异化唯一的来源，也是最容易被“平均化”抹平的部分。"},
+    {tag:"AUDIT", text:"对知识产权、数据隐私与广告真实性做最终审计，为算法每一次输出签字。模型可以提出方案，但不能承担责任；谁签字，谁负责。"}
+  ];
+  var roleBtns = Array.prototype.slice.call(document.querySelectorAll(".role"));
+  var roleDetail = document.getElementById("roleDetail");
+  roleBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var i = +btn.dataset.role;
+      roleBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      roleDetail.innerHTML = '<div class="tagline">' + roleData[i].tag + '</div><p>' + roleData[i].text + '</p>';
+    });
+  });
+
+  /* ---------- tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function activate(id){
+    tabs.forEach(function(t){
+      var on = t.id === id;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    animateBars();
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ activate(t.id); }); });
+
+  /* ---------- workflow segmented ---------- */
+  var segBefore = document.getElementById("segBefore");
+  var segAfter = document.getElementById("segAfter");
+  var cardBefore = document.getElementById("cardBefore");
+  var cardAfter = document.getElementById("cardAfter");
+  function segShow(after){
+    segBefore.setAttribute("aria-selected", after ? "false" : "true");
+    segAfter.setAttribute("aria-selected", after ? "true" : "false");
+    cardBefore.hidden = after;
+    cardAfter.hidden = !after;
+    animateBars();
+    if (after) { cardAfter.querySelectorAll(".bar i").forEach(fillOnce); }
+  }
+  segBefore.addEventListener("click", function(){ segShow(false); });
+  segAfter.addEventListener("click", function(){ segShow(true); });
+
+  function fillOnce(el){
+    if (el.dataset.done) return;
+    el.dataset.done = "1";
+    requestAnimationFrame(function(){ el.style.width = el.dataset.w + "%"; });
+  }
+  function animateBars(){
+    var visible = document.querySelectorAll(".panel:not([hidden]) .flow-card:not([hidden]) .bar i");
+    visible.forEach(fillOnce);
+  }
+
+  /* ---------- radar ---------- */
+  var dims = [
+    {k:"Agent 工作流编排与提示词工程", a:1, b:5},
+    {k:"跨文化品牌审美与叙事判断", a:2, b:5},
+    {k:"AI 幻觉识别与知识产权审计", a:1, b:4},
+    {k:"敏捷供应链异常处理与决策", a:2, b:4},
+    {k:"多语种本地化与内容生产", a:4, b:2},
+    {k:"常规视觉精修与套版执行", a:5, b:2}
+  ];
+  var cx = 160, cy = 148, R = 104;
+  function pt(i, v){
+    var ang = (Math.PI * 2 * i / dims.length) - Math.PI / 2;
+    var r = R * (v / 5);
+    return [cx + Math.cos(ang) * r, cy + Math.sin(ang) * r];
+  }
+  var g = document.getElementById("rgrid");
+  [1,2,3,4,5].forEach(function(ring){
+    var p = dims.map(function(_, i){ return pt(i, ring).join(","); }).join(" ");
+    var poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+    poly.setAttribute("points", p);
+    poly.setAttribute("fill", "none");
+    poly.setAttribute("stroke", "rgba(242,240,234,.10)");
+    g.appendChild(poly);
+  });
+  dims.forEach(function(_, i){
+    var e = pt(i, 5);
+    var l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    l.setAttribute("x1", cx); l.setAttribute("y1", cy);
+    l.setAttribute("x2", e[0]); l.setAttribute("y2", e[1]);
+    l.setAttribute("stroke", "rgba(242,240,234,.12)");
+    g.appendChild(l);
+  });
+  document.getElementById("p2020").setAttribute("points", dims.map(function(d, i){ return pt(i, d.a).join(","); }).join(" "));
+  document.getElementById("p2028").setAttribute("points", dims.map(function(d, i){ return pt(i, d.b).join(","); }).join(" "));
+  var dots = document.getElementById("rdots");
+  dims.forEach(function(d, i){
+    var p = pt(i, d.b);
+    var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", p[0]); c.setAttribute("cy", p[1]); c.setAttribute("r", 3);
+    c.setAttribute("class", "dot");
+    dots.appendChild(c);
+  });
+  var labels = document.getElementById("rlabels");
+  var side = document.getElementById("radarSide");
+  var labelEls = [];
+  dims.forEach(function(d, i){
+    var p = pt(i, 5.85);
+    var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", p[0]); t.setAttribute("y", p[1]);
+    t.setAttribute("text-anchor", p[0] < cx - 8 ? "end" : (p[0] > cx + 8 ? "start" : "middle"));
+    t.setAttribute("class", "lbl");
+    t.textContent = d.k.length > 12 ? d.k.slice(0, 11) + "…" : d.k;
+    t.addEventListener("click", function(){ showDim(i); });
+    labels.appendChild(t);
+    labelEls.push(t);
+  });
+  function showDim(i){
+    var d = dims[i];
+    labelEls.forEach(function(el, j){ el.classList.toggle("on", j === i); });
+    side.innerHTML = '<div class="v">DIMENSION 0' + (i + 1) + ' / 6</div><h4>' + d.k + '</h4><p>2020 画像：' + d.a + ' / 5　→　2028 目标：' + d.b + ' / 5。' +
+      (d.b > d.a ? '这一维的权重在上升，因为它无法被标准化，也难以被替代。' : '这一维在下降：它可以被工具化，因此不再构成职业壁垒。') + '</p>';
+  }
+
+  /* ---------- roadmap ---------- */
+  var roadData = [
+    "<b>M1–M6 · 把流程跑通：</b>系统学习 Coze、Dify 或 Make，结合商科数据分析基础，独立搭出一套“海外社媒痛点抓取—多语种文案生成—基础客服应答”的最小可行性工作流，并以失败阈值为验收标准。",
+    "<b>M7–M12 · 在真实交易里验证：</b>选定细分环保家居或宠物用品利基市场，做低成本独立站实测；运营首日即启用“日落强制接管协议”与认知负荷看板，在真实商业闭环里验证人机协同作息。",
+    "<b>M13–M24 · 从运营者到架构师：</b>建立 AI 内容版权审查、数据隐私与绿色供应链评估清单，把方法论产品化，从单一站点运营者升级为中小企业数字化转型顾问。"
+  ];
+  var rphaseBtns = Array.prototype.slice.call(document.querySelectorAll(".rphase"));
+  var roadDetail = document.getElementById("roadDetail");
+  var trackBars = Array.prototype.slice.call(document.querySelectorAll("#track i"));
+  rphaseBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var i = +btn.dataset.phase;
+      rphaseBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      roadDetail.innerHTML = roadData[i];
+      trackBars.forEach(function(bar, j){ bar.classList.toggle("off", j !== i); });
+    });
+  });
+
+  /* ---------- hero orbit canvas ---------- */
+  var cv = document.getElementById("orbit");
+  if (cv && cv.getContext) {
+    var ctx = cv.getContext("2d");
+    var W = cv.width, H = cv.height, t = 0;
+    var nodes = [];
+    for (var i = 0; i < 5; i++) nodes.push({ a: i * Math.PI * 2 / 5, r: 1 });
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+      var c = W / 2, base = W * 0.30;
+      ctx.strokeStyle = "rgba(242,240,234,.14)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(c, c, base, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(c, c, base * 0.62, 0, Math.PI * 2); ctx.stroke();
+      var pos = nodes.map(function(n, i){
+        var ang = n.a + t * 0.0016 * (i % 2 ? -1 : 1);
+        return [c + Math.cos(ang) * base, c + Math.sin(ang) * base * 0.92];
+      });
+      ctx.strokeStyle = "rgba(123,211,168,.22)";
+      pos.forEach(function(p, i){
+        var q = pos[(i + 2) % pos.length];
+        ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+      });
+      pos.forEach(function(p, i){
+        ctx.beginPath(); ctx.arc(p[0], p[1], i === 0 ? 4.5 : 3, 0, Math.PI * 2);
+        ctx.fillStyle = i === 0 ? "#7BD3A8" : "rgba(242,240,234,.55)";
+        ctx.fill();
+      });
+      ctx.beginPath(); ctx.arc(c, c, 3, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(224,164,88,.9)"; ctx.fill();
+      t++;
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+  activate("tab1");
+  segShow(false);
+  showDim(0);
+})();
+</script>
+</body>
+</html>
